@@ -147,13 +147,14 @@ input[type=range]{width:100%;margin:0;height:28px;accent-color:var(--accent);bac
 /* terminal */
 .term{display:flex;flex-direction:column;background:#0b1011;border:1px solid var(--line);border-radius:var(--radius);min-height:0;font-family:var(--font-mono);font-size:.92em}
 .term-out{flex:1;overflow-y:auto;padding:9px 11px;white-space:pre-wrap;word-break:break-word;min-height:60px;scrollbar-width:thin}
-.term-out .cmd{color:var(--ink)}.term-out .cmd::before{content:attr(data-prompt);color:var(--good)}
+.term-out>div:empty::before{content:"\200b"}.term-out .cmd{color:var(--ink)}.term-out .cmd::before{content:attr(data-prompt);color:var(--good)}
 .term-out .out{color:#c9d2cf}.term-out .err{color:var(--bad)}.term-out .ok{color:var(--good)}.term-out .dim{color:#7f8a87}.term-out .hi{color:var(--accent)}
 .term-in{display:flex;align-items:center;border-top:1px solid var(--line2);padding:0 9px}
 .term-in span{color:var(--good);white-space:pre}
 .term-in input{flex:1;border:0;background:none;min-height:40px;padding:0 4px;font-family:var(--font-mono);outline:none!important;width:auto}
 .term-chips{display:flex;gap:6px;flex-wrap:wrap;padding:7px 9px;border-top:1px solid var(--line2);max-height:112px;overflow:auto}
 .term-chips button{min-height:32px;padding:2px 9px;font-family:var(--font-mono);font-size:.93em}
+@media (max-width:720px){.term-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.term-chips button{flex:none}}
 
 @media (max-width:860px){
   #sim-root.has-panel,#sim-root.has-panel.panel-left{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(48vh,1fr) auto auto;overflow-y:auto}

@@ -1,0 +1,20 @@
+{
+  "simulatorium": 1,
+  "id": "git",
+  "name": "Git",
+  "version": "1.0.0",
+  "author": "Abhisht Srivastava",
+  "license": "MIT",
+  "category": "computing",
+  "blurb": "Type real Git commands and watch commits, branches and merges take shape, on your computer and on the server.",
+  "description": "A safe place to learn version control. The terminal accepts the Git commands people use every day: init, add, commit, status, diff, log, branch, switch, merge, rebase, reset, revert, stash, tag, clone, fetch, pull and push.\n\nThe picture shows what each one really does: the working folder, the staging area, the chain of commits with its branch labels, and the shared server beside your own copy. A colleague can push changes while you work, so you can meet a rejected push and a merge conflict and learn to settle them.",
+  "entry": "main.js",
+  "science": "science.md",
+  "minutes": 12,
+  "tags": ["Guided", "Terminal"],
+  "sceneLabel": "starting points",
+  "scenes": [
+    { "id": "project", "name": "A cloned project", "blurb": "History, a second branch and a server" },
+    { "id": "empty", "name": "An empty folder", "blurb": "Start with git init" }
+  ]
+}
