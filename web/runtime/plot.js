@@ -85,8 +85,9 @@ export function createPlot(sim, parent, o = {}) {
     for (const id of Object.keys(axes)) range[id] = extent(id);
     const tks = {};
     for (const id of Object.keys(axes)) tks[id] = axes[id].log ? logTicks(...range[id]) : ticks(range[id][0], range[id][1], Math.max(2, Math.floor(H / 34)));
+    const logLabel = (v) => (v >= 1e5 || v < 1e-3 ? v.toExponential(0).replace('e+', 'e') : String(+v.toPrecision(3)));
     const lab = {};
-    for (const id of Object.keys(axes)) lab[id] = labeller(tks[id]);
+    for (const id of Object.keys(axes)) lab[id] = axes[id].log ? logLabel : labeller(tks[id]);
     const wid = (id) => Math.max(...tks[id].map((v) => ctx.measureText(lab[id](v)).width), 14) + 10 + (axes[id].label ? 13 : 0);
     const L = Math.ceil(wid('y')), R = axes.y2 ? Math.ceil(wid('y2')) : 10, T = 7, B = 17 + (X.label ? 12 : 0);
     const pw = W - L - R, ph = H - T - B;
@@ -100,7 +101,7 @@ export function createPlot(sim, parent, o = {}) {
     for (const v of tks.y) { const y = Math.round(yA(v)) + 0.5; if (y < T - 1 || y > T + ph + 1) continue; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke(); ctx.fillText(lab.y(v), L - 5, y); }
     if (axes.y2) { const yB = sy('y2'); ctx.textAlign = 'left'; for (const v of tks.y2) { const y = yB(v); if (y < T - 1 || y > T + ph + 1) continue; ctx.fillText(lab.y2(v), L + pw + 5, y); } }
     const xt = X.log ? logTicks(...xr) : ticks(xr[0], xr[1], Math.max(2, Math.floor(pw / 70)));
-    const labX = labeller(xt);
+    const labX = X.log ? logLabel : labeller(xt);
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (const v of xt) { const x = Math.round(sx(v)) + 0.5; if (x < L - 1 || x > L + pw + 1) continue; ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke(); ctx.fillText(X.format ? X.format(v) : labX(v), x, T + ph + 4); }
     if (X.label) ctx.fillText(X.label, L + pw / 2, H - 12);
