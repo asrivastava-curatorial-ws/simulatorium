@@ -1,0 +1,20 @@
+{
+  "simulatorium": 1,
+  "id": "kubernetes",
+  "name": "Kubernetes",
+  "version": "1.0.0",
+  "author": "Abhisht Srivastava",
+  "license": "MIT",
+  "category": "computing",
+  "blurb": "Run an application on a small cluster: pods placed on machines, healed when they die, updated without downtime, scaled with the crowd.",
+  "description": "A practice cluster of three worker machines and a control plane. The terminal takes real kubectl commands: get, describe, create, apply, scale, expose, set image, rollout, drain, top, logs and more.\n\nThe picture shows the control loops at work. Delete a pod and another appears. Release a new version and watch it replace the old one a few pods at a time, or stall safely when the release is faulty. Switch a machine off and see how long the cluster waits before it rebuilds the lost pods elsewhere. Send visitors through a Service and let the autoscaler add pods as the crowd grows.",
+  "entry": "main.js",
+  "science": "science.md",
+  "minutes": 15,
+  "tags": ["Guided", "Terminal"],
+  "sceneLabel": "starting points",
+  "scenes": [
+    { "id": "empty", "name": "An empty cluster", "blurb": "Three machines, nothing running" },
+    { "id": "shop", "name": "A web application", "blurb": "Four pods behind a Service, with visitors" }
+  ]
+}
