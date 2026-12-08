@@ -11,7 +11,7 @@ Three built-in simulations have a VR mode, and packs can have one too (`"vr": tr
 
 VR uses **WebXR**, the web standard for headsets. An **Enter VR** button appears at the top right of a simulation when the browser offers WebXR and a headset is present. Nothing has to be installed on the headset beyond its own browser.
 
-> VR mode was built against the WebXR standard and checked in a desktop browser; it has not yet been tried on a physical headset. Please report what you find.
+> The VR mode is written to the WebXR standard, on three.js's WebXR support. It has **not yet been tried on a headset**, and not with a headset emulator either: only the ordinary view of these simulations has been tested. Treat it as a first version and please report what you find.
 
 ## What is needed
 

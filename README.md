@@ -106,7 +106,7 @@ They are teaching models. They are not tools for design, plant operation, flight
 | The Linux desktop apps | built on Ubuntu 24.04, installed from the `.deb` files and run on a virtual screen with software rendering: catalogue, simulations, 3D, Player and kiosk options, packs, export, the built-in web server. Not yet run on a desktop with a graphics card |
 | Windows | the installer is built by the release workflow; it has not been run by the author of this version |
 | Android | a build workflow exists and is marked experimental; the tested route for phones and tablets is the browser |
-| VR headsets | written to the WebXR standard; not yet tried on a physical headset |
+| VR headsets | written to the WebXR standard; not yet tried on a headset or with an emulator |
 | Firefox and Safari | not yet tried |
 
 Reports from any of the untested rows are welcome.
