@@ -80,6 +80,7 @@ export function createSim(boot, post) {
     o.connect(gn).connect(a.out); o.start(t); o.stop(t + d + 0.02);
   }
 
+  if (boot.kiosk) addEventListener('contextmenu', (e) => { if (!(e.target instanceof Element && e.target.closest('input, textarea'))) e.preventDefault(); });
   // ---------------------------------------------------------------- keys and activity
   const keys = new Set();
   let lastActive = 0;

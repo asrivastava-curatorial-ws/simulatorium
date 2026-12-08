@@ -1,0 +1,9 @@
+{
+  "productName": "Simulatorium Player",
+  "mainBinaryName": "simulatorium-player",
+  "identifier": "io.github.asrivastava-curatorial-ws.simulatorium-player",
+  "bundle": {
+    "shortDescription": "Plays one Simulatorium simulation, for a kiosk or an exhibit station",
+    "longDescription": "The Simulatorium Player shows one simulation and nothing else: visitors cannot leave it or reach other simulations. It restarts when nobody has touched the screen for a while. Choose the simulation on the command line (simulatorium-player --sim nuclear-plant --kiosk) or on the first screen."
+  }
+}

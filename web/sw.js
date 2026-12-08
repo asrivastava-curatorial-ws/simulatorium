@@ -6,7 +6,7 @@
  *   offline.json lists the files:  core  – everything the app needs to start, fetched when the worker is installed;
  *                                  large – 3D models, kept when first used, or all at once from Settings.
  * A new version is taken up the next time the app is opened, never in the middle of a visit. */
-const VERSION = '4fe460287f94';
+const VERSION = '7aecf161ba30';
 const CORE = 'simulatorium-core-' + VERSION;
 const MODELS = 'simulatorium-models';
 const scope = new URL('./', self.location.href).href;

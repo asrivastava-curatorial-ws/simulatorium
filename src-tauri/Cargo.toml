@@ -1,0 +1,28 @@
+[package]
+name = "simulatorium"
+version = "1.0.0"
+description = "Interactive science and engineering simulations that work offline, with a single-simulation Player for kiosks"
+authors = ["Abhisht Srivastava"]
+license = "MIT"
+repository = "https://github.com/asrivastava-curatorial-ws/simulatorium"
+edition = "2021"
+publish = false
+
+[lib]
+name = "simulatorium_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

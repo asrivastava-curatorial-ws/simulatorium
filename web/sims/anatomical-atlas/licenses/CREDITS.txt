@@ -1,4 +1,5 @@
-Anatomical Atlas 1.1.0
+Anatomical Atlas 2.0.0, as included in Simulatorium
+(models and attributions unchanged from the stand-alone Anatomical Atlas 1.1.0)
 
 WHOLE-BODY REFERENCE
 Z-Anatomy by Gauthier Kervyn, Marcin Zielinski and contributors.
@@ -32,12 +33,11 @@ own display orientation and does not represent the bones' in-body positions.
 The specimen plate derives from these models under CC BY 4.0.
 
 SOFTWARE
-Exhibit interface and launcher: MIT, see Exhibit-MIT.txt.
-Three.js r175, Three.js authors, MIT, see three.txt.
-Embedded meshoptimizer decoder, Arseny Kapoulkine, MIT, see meshoptimizer.txt.
-AppImage type-2 runtime release 20251108, upstream at
-https://github.com/AppImage/type2-runtime/tree/20251108
-The EXE and Linux launcher include the Go standard library (Go-BSD.txt).
+In Simulatorium the atlas is a simulation pack (MIT, like the rest of the program).
+It runs on the app's own copies of Three.js (Three.js authors, MIT) and of the
+meshoptimizer decoder (Arseny Kapoulkine, MIT), which are in vendor/three of the
+app with their licence. The launcher programs of the stand-alone Anatomical Atlas
+1.1.0 (AppImage runtime, Go standard library) are not part of Simulatorium.
 
 HUMAN REFERENCE ATLAS
 Female reproductive organs, mammary glands, spleen, thymus, palatine tonsils and

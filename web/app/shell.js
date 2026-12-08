@@ -13,6 +13,9 @@ export function setTheme(settings) { applyTheme(document.documentElement, themeO
 
 export function toast(text, kind = '', seconds = 4.5) {
   const box = document.getElementById('toasts');
+  // an open dialog is drawn above everything else on the page: put the messages inside it, so that they are seen
+  const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body;
+  if (box.parentNode !== host) host.append(box);
   const el = h('div.toast' + (kind ? '.' + kind : ''), text);
   box.append(el);
   setTimeout(() => el.remove(), seconds * 1000);
@@ -27,7 +30,7 @@ export function openDialog({ title, body, actions = [], onClose, wide }) {
     h('div.dlg-body', body),
     actions.length ? h('div.dlg-foot', actions.map((a) => h('button' + (a.kind ? '.' + a.kind : ''), { type: 'button', onclick: async () => { const r = a.onClick && (await a.onClick()); if (!a.keep && r !== false) close(); } }, a.label))) : null,
   );
-  dlg.addEventListener('close', () => { dlg.remove(); onClose && onClose(); });
+  dlg.addEventListener('close', () => { const box = document.getElementById('toasts'); if (box && dlg.contains(box)) document.body.append(box); dlg.remove(); onClose && onClose(); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   document.body.append(dlg);
   dlg.showModal();
@@ -46,6 +49,10 @@ export async function download(name, bytes, type = 'application/octet-stream') {
 }
 export const sizeText = (n) => (n >= 1048576 ? (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
 
+// In the app's own window, and on any kiosk, the browser's context menu (Reload, Back, Inspect) has no place.
+addEventListener('contextmenu', (e) => {
+  if ((native.available || document.body.classList.contains('kiosk')) && !(e.target instanceof Element && e.target.closest('input, textarea, [contenteditable]'))) e.preventDefault();
+});
 export async function toggleFullscreen() {
   if (native.available) { try { await native.toggleFullscreen(); return; } catch { /* fall through to the web API */ } }
   try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch { /* not allowed here */ }

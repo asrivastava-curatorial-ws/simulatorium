@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, mkdirSync, cpSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { unzipSync } from 'fflate';
+import { unzipSync } from '../web/vendor/fflate/fflate.js';
 import { checkPack, zipPack } from '../scripts/pack.mjs';
 import { MU, RE, DAY, circularSpeed, escapeSpeed, elements, step, path, period } from '../packs/examples/orbit-lab/orbit.js';
 import { step as bounce, heightAfter, restTime } from '../packs/examples/starter/model.js';

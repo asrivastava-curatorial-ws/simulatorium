@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Simulatorium",
+  "mainBinaryName": "simulatorium",
+  "version": "1.0.0",
+  "identifier": "io.github.asrivastava-curatorial-ws.simulatorium",
+  "build": {
+    "frontendDist": "../web",
+    "devUrl": "http://127.0.0.1:48733",
+    "beforeDevCommand": "node scripts/serve.mjs"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null,
+      "capabilities": ["default"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Education",
+    "shortDescription": "Interactive science and engineering simulations that work offline",
+    "longDescription": "A portal of interactive simulations: a human anatomy atlas, a nuclear power plant, a heavy water plant, a dam, piston and rocket engines, a flight simulator, a planetarium, a data centre, and practice environments for Git, Docker, Kubernetes and SQL. Works without a network. New simulations can be added as packs.",
+    "copyright": "(c) 2026 Abhisht Srivastava. MIT licence.",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "homepage": "https://github.com/asrivastava-curatorial-ws/simulatorium",
+    "publisher": "Abhisht Srivastava",
+    "linux": {
+      "deb": { "section": "education" }
+    },
+    "windows": {
+      "nsis": { "installMode": "currentUser" },
+      "webviewInstallMode": { "type": "embedBootstrapper" }
+    },
+    "android": { "minSdkVersion": 24 }
+  }
+}

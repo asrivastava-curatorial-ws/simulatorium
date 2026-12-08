@@ -128,8 +128,10 @@ function details(e) {
   openDialog({ title: m.name, body, actions: acts });
 }
 async function openPlayer(key, scene) {
-  if (native.available) { try { await native.openPlayer(key, scene); return; } catch (e) { toast(String(e.message || e), 'bad'); return; } }
-  open(`player.html?sim=${encodeURIComponent(key)}${scene ? '&scene=' + encodeURIComponent(scene) : ''}`, '_blank', 'noopener');
+  const url = `player.html?sim=${encodeURIComponent(key)}${scene ? '&scene=' + encodeURIComponent(scene) : ''}`;
+  // the desktop app opens a window; a phone or tablet has one window only, so the Player takes its place
+  if (native.available) { try { await native.openPlayer(key, scene); } catch { location.href = url + '&from=portal'; } return; }
+  open(url, '_blank', 'noopener');
 }
 async function exportPack(e) {
   try {
@@ -185,6 +187,21 @@ function showSettings() {
   };
   const row = (label, note, control) => h('div.row', h('span', label, note ? h('small', note) : null), control);
   const vol = h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: settings.volume, 'aria-label': 'Volume', style: { width: '220px' }, oninput: () => change({ volume: +vol.value }) });
+  // the desktop app can serve itself to web browsers and to other devices
+  const shareBox = h('section', { hidden: !native.available });
+  const paintShare = async (message) => {
+    const s = await native.shareStatus(), on = !!(s && s.public);
+    const list = on ? h('p', s.addresses.length ? ['Open one of these addresses in a web browser on the other device: ', ...s.addresses.flatMap((a, i) => [i ? ', ' : '', h('code', a)]), '.'] : ['This computer has no network address at the moment. On this computer the address is ', h('code', s.local), '.']) : null;
+    clear(shareBox).append(...[h('h2', 'Web browsers and other devices'),
+      native.mobile ? null : row('Open in a web browser on this computer', 'For virtual reality with a headset connected to this computer, or if 3D runs slowly in this window. The browser keeps its own settings and added simulations.',
+        h('button', { onclick: async () => { try { toast(`Opened ${await native.openInBrowser()}`, 'good', 6); } catch (e) { toast(String(e.message || e), 'bad', 9); } paintShare(); } }, 'Open')),
+      row('Let other devices on this network open Simulatorium', 'Tablets, phones and headsets then use this computer’s copy in their web browser, for as long as this app stays open. Nothing leaves your network.',
+        h('button', { 'aria-pressed': String(on), onclick: async () => { try { if (on) await native.shareStop(); else await native.shareStart(); paintShare(); } catch (e) { paintShare(String(e.message || e)); } } }, on ? 'Stop' : 'Start')),
+      list,
+      on ? h('p.muted', 'A headset needs a secure address before it offers “Enter VR”: docs/VR.md in the source describes the ways to give it one.') : null,
+      message ? h('p.report.bad', message) : null].filter(Boolean));
+  };
+  if (native.available) paintShare();
   const offlineBox = h('section', { hidden: true });
   const paintOffline = async () => {
     const s = await offlineStatus();
@@ -195,9 +212,9 @@ function showSettings() {
       try { await keepEverything((done, total) => { keep.textContent = `Fetching… ${done} of ${total}`; }); toast('Everything is kept on this device now.', 'good'); } catch (e) { toast(String(e.message || e), 'bad'); }
       paintOffline();
     } }, all ? 'Everything is kept' : `Keep everything (${mb(s.large.bytesTotal - s.large.bytesHave)} more)`);
-    clear(offlineBox).append(h('h2', 'Use without a network'),
+    clear(offlineBox).append(...[h('h2', 'Use without a network'),
       row('This browser keeps Simulatorium on the device', `The 3D models of the Anatomical Atlas (${mb(s.large.bytesTotal)}) are kept when a collection is first opened, or all at once here. Kept so far: ${mb(s.large.bytesHave)}.`, keep),
-      s.standalone ? null : row('Install as an app', s.canInstall ? 'Adds Simulatorium to the home screen or the applications of this device.' : 'Use “Install app” or “Add to Home screen” in the menu of your browser.', h('button', { disabled: !s.canInstall, onclick: async () => { await installApp(); paintOffline(); } }, 'Install')));
+      s.standalone ? null : row('Install as an app', s.canInstall ? 'Adds Simulatorium to the home screen or the applications of this device.' : 'Use “Install app” or “Add to Home screen” in the menu of your browser.', h('button', { disabled: !s.canInstall, onclick: async () => { await installApp(); paintOffline(); } }, 'Install'))].filter(Boolean));
     offlineBox.hidden = false;
   };
   paintOffline();
@@ -212,6 +229,7 @@ function showSettings() {
     h('section', h('h2', 'Unattended displays'),
       row('Return to the catalogue when nobody has touched the screen for', 'For a display with the whole catalogue. For a station that shows one simulation only, use the Simulatorium Player.', seg([[0, 'Never'], [2, '2 min'], [3, '3 min'], [5, '5 min'], [10, '10 min']], settings.idleMinutes, (v) => change({ idleMinutes: v })))),
     offlineBox,
+    shareBox,
     h('section', h('h2', 'Saved progress'),
       row('Forget finished experiments and other values that simulations saved on this device', null, h('button', { onclick: () => { clearSimData(); toast('Saved progress was cleared.', 'good'); } }, 'Clear'))),
     h('section', h('h2', 'About'),

@@ -10,7 +10,7 @@ import { readdirSync, readFileSync, writeFileSync, statSync, existsSync, mkdirSy
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { zipSync } from 'fflate';
+import { zipSync } from '../web/vendor/fflate/fflate.js';
 import { checkManifest, checkFiles } from '../web/app/manifest.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');

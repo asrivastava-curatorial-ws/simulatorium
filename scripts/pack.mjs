@@ -7,7 +7,7 @@
 import { readdirSync, readFileSync, writeFileSync, statSync, existsSync, mkdirSync, cpSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { zipSync } from 'fflate';
+import { zipSync } from '../web/vendor/fflate/fflate.js';
 import { checkManifest, checkFiles, LIBRARIES, PackError } from '../web/app/manifest.js';
 import { parse } from '../web/vendor/es-module-lexer/lexer.asm.js';
 

@@ -36,6 +36,7 @@ function attract() {
 function paintBar(sub) {
   clear(actions);
   const add = (label, onClick, opts = {}) => actions.append(h('button', { type: 'button', id: opts.id, hidden: opts.hidden, title: label, onclick: onClick }, opts.short ? [h('span.long', label), h('span.short', opts.short)] : label));
+  if (q.get('from') === 'portal' && !cfg.kiosk) add('← All simulations', () => { location.href = 'index.html'; }, { short: '←' });
   if (entry) {
     add('Guide', () => run.ctl.command('guide'), { id: 'btn-guide', hidden: !run || !run.hasGuide });
     add('Science and sources', () => { run.ctl.pause(); scienceDialog(entry, run.files, { links: !cfg.kiosk, onClose: () => run && run.ctl && run.ctl.resume() }); }, { short: 'Science' });

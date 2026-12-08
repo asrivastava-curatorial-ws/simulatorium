@@ -67,7 +67,6 @@ You need [Node.js](https://nodejs.org) 20 or newer and the source of Simulatoriu
 ```sh
 git clone https://github.com/asrivastava-curatorial-ws/simulatorium.git
 cd simulatorium
-npm install && npm run vendor
 
 node scripts/pack.mjs new my-sim "My Simulation"     # copies the starter pack to packs/my-sim
 node scripts/serve.mjs --pack packs/my-sim           # prints an address: open it in a browser
