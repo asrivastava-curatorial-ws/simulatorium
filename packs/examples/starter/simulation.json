@@ -1,0 +1,16 @@
+{
+  "simulatorium": 1,
+  "id": "starter",
+  "name": "Bouncing Ball (starter)",
+  "version": "1.0.0",
+  "author": "Simulatorium examples",
+  "license": "MIT",
+  "category": "physics",
+  "blurb": "The smallest complete simulation: a ball, gravity, a slider, a read-out, a plot and one guided experiment.",
+  "description": "Drop a ball and watch it bounce. Each bounce keeps a fixed share of the speed, so the heights shrink in a geometric series.\n\nThis pack is the template for writing your own simulation: copy it with `node scripts/pack.mjs new my-sim` and change it step by step.",
+  "entry": "main.js",
+  "plate": "plate.svg",
+  "science": "science.md",
+  "minutes": 3,
+  "tags": ["Guided", "Example"]
+}

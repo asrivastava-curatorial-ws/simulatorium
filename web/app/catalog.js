@@ -13,6 +13,12 @@ export async function loadBuiltins() {
       const base = new URL(`./sims/${s.id}/`, location.href).href;
       return { key: s.id, kind: 'builtin', id: s.id, m: s.manifest, base, files: s.files, size: s.size, plate: s.manifest.plate ? base + s.manifest.plate : null };
     });
+    // a pack being written, served live by `node scripts/serve.mjs --pack FOLDER` and opened with ?dev=1
+    if (new URLSearchParams(location.search).has('dev')) try {
+      const d = await (await fetch('./dev/index.json', { cache: 'no-store' })).json(), base = new URL('./dev/', location.href).href;
+      if (d.error) console.error('The pack under development has a problem: ' + d.error);
+      else builtins.unshift({ key: 'dev~' + d.manifest.id, kind: 'builtin', id: d.manifest.id, m: { ...d.manifest, tags: ['In development', ...(d.manifest.tags || [])].slice(0, 6) }, base, files: d.files, size: d.size, plate: d.manifest.plate ? base + d.manifest.plate : null, dev: true });
+    } catch { /* no development server */ }
   }
   return builtins;
 }

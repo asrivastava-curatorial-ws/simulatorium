@@ -1,0 +1,18 @@
+{
+  "simulatorium": 1,
+  "id": "orbit-lab",
+  "name": "Orbit Lab",
+  "version": "1.0.0",
+  "author": "Simulatorium examples",
+  "license": "MIT",
+  "category": "space",
+  "blurb": "Put a satellite around the Earth: choose its height and speed, and see circle, ellipse or escape. In 3D and VR.",
+  "description": "Release a satellite above the Earth with a speed of your choice. At exactly the right speed the orbit is a circle; a little more gives an ellipse, and 41 % more sets it free. The orbit is worked out from Newton's law of gravitation and drawn to scale.\n\nThis is the example of a three.js simulation with VR support: export it from **Your simulations** to see how it is written.",
+  "entry": "main.js",
+  "plate": "plate.svg",
+  "science": "science.md",
+  "uses": ["three"],
+  "vr": true,
+  "minutes": 6,
+  "tags": ["Guided", "3D", "VR", "Example"]
+}
