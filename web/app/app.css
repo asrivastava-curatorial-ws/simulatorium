@@ -28,6 +28,7 @@ input[type=range]{accent-color:var(--accent)}
 body.in-sim #bar{padding:0 14px}
 .bar-left{display:flex;align-items:baseline;gap:12px;min-width:0}
 .bar-right{display:flex;gap:8px;flex:none}
+.bar-right .short{display:none}
 #brand{border:0;background:none;padding:0;font-family:var(--font-head);font-size:22px;white-space:nowrap;min-height:0;color:var(--ink)}
 #brand b{color:var(--accent);margin-right:6px;font-weight:normal}
 #brand.static{cursor:default}
@@ -102,6 +103,7 @@ dialog::backdrop{background:#0009}
 .scenes button{min-height:36px;padding:3px 12px}
 .prose p{margin:.55em 0}.prose ul,.prose ol{margin:.5em 0;padding-left:1.3em}.prose h2{font-size:26px;margin:.9em 0 .35em}.prose h3{font-size:21px;margin:.9em 0 .3em}.prose h4{font:600 1em var(--font-body);margin:.8em 0 .2em}
 .prose pre{background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:10px 12px;overflow:auto;font-size:.88em}
+.prose pre,.prose code{font-variant-ligatures:none}
 .prose blockquote{margin:.6em 0;padding:.1em 1em;border-left:3px solid var(--accent);color:var(--muted)}
 .prose table,.tbl{border-collapse:collapse;width:100%;font-size:.93em;margin:.6em 0}
 .tbl th{text-align:left;color:var(--muted);font-weight:normal;border-bottom:1px solid var(--line);padding:5px 8px}
@@ -112,6 +114,6 @@ dialog::backdrop{background:#0009}
 .toast.bad{border-left-color:var(--bad)}.toast.good{border-left-color:var(--good)}
 body.nobar{--bar-h:0px}body.nobar #bar{display:none}
 @media(max-width:1000px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#home{padding-top:22px}.bar-right .long{display:none}.bar-right button{padding:7px 10px}#brand span{display:none}body:not(.in-sim) #brand span{display:inline}#crumb{font-size:17px}#crumb small{display:none}:root{--bar-h:54px}}
+@media(max-width:760px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#home{padding-top:22px}.bar-right .long{display:none}.bar-right .short{display:inline}.bar-right{gap:6px}.bar-right button{padding:7px 10px}#bar{gap:8px}.bar-left{gap:8px}#brand span{display:none}body:not(.in-sim) #brand span{display:inline}#brand b{margin-right:0}body:not(.in-sim) #brand b{margin-right:6px}#crumb{font-size:17px}#crumb::before{margin-right:8px}body.player #brand{overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:19px}body.player #brand span,body.player #brand b{display:inline;margin-right:0}body.player #brand b{margin-right:6px}body.player #crumb{display:none}#crumb small{display:none}:root{--bar-h:54px}}
 @media(max-width:430px){#cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}

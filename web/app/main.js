@@ -55,12 +55,12 @@ async function route() {
 }
 function bar(buttons, title, sub) {
   clear(actions);
-  for (const b of buttons) if (b) actions.append(h('button', { type: 'button', id: b.id, title: b.title || b.label, hidden: b.hidden, onclick: b.onClick }, b.label));
+  for (const b of buttons) if (b) actions.append(h('button', { type: 'button', id: b.id, title: b.title || b.label, hidden: b.hidden, onclick: b.onClick }, b.short ? [h('span.long', b.label), h('span.short', b.short)] : b.label));
   crumb.hidden = !title;
   if (title) { clear(crumb).append(title, sub ? h('small', sub) : ''); }
   document.title = title ? `${title} — Simulatorium` : 'Simulatorium';
 }
-const fullBtn = () => (kiosk && native.available ? null : { label: 'Full screen', onClick: toggleFullscreen });
+const fullBtn = () => (kiosk && native.available ? null : { label: 'Full screen', short: 'Full', onClick: toggleFullscreen });
 
 // ---------------------------------------------------------------- catalogue
 function tagsOf(e) {
@@ -148,7 +148,7 @@ async function showSim(key, scene, my) {
   let sub = '';
   const paintBar = () => bar([
     { id: 'btn-guide', label: 'Guide', title: 'Guided experiments', hidden: !run || !run.hasGuide, onClick: () => run.ctl.command('guide') },
-    { label: 'Science and sources', onClick: () => { run.ctl.pause(); scienceDialog(entry, run.files, { links: !kiosk, onClose: () => run && run.ctl && run.ctl.resume() }); } },
+    { label: 'Science and sources', short: 'Science', onClick: () => { run.ctl.pause(); scienceDialog(entry, run.files, { links: !kiosk, onClose: () => run && run.ctl && run.ctl.resume() }); } },
     { label: 'Restart', onClick: () => run.restart() },
     fullBtn(),
   ], entry.m.name, sub || sceneName());

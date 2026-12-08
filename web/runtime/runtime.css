@@ -17,7 +17,7 @@ a{color:var(--accent)}
 #sim-root.has-panel.panel-left{grid-template-columns:var(--panel-w) minmax(0,1fr)}
 #sim-root.has-dock{grid-template-rows:minmax(0,1fr) auto}
 .sim-stage{position:relative;grid-column:1;grid-row:1;background:var(--stage);overflow:hidden;min-width:0;min-height:0}
-.panel-left .sim-stage,.panel-left .sim-dock{grid-column:2}
+.has-panel.panel-left .sim-stage,.has-panel.panel-left .sim-dock{grid-column:2}
 .sim-stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 .sim-dock{grid-column:1;grid-row:2;border-top:1px solid var(--line);background:var(--panel);display:flex;gap:10px;padding:10px;overflow-x:auto;min-width:0}
 .sim-dock>*{flex:1 1 260px;min-width:220px}
@@ -93,6 +93,7 @@ input[type=range]{width:100%;margin:0;height:28px;accent-color:var(--accent);bac
 .tbl td.num,.tbl th.num{text-align:right;font-family:var(--font-mono)}
 .prose p{margin:.45em 0}.prose ul,.prose ol{margin:.4em 0;padding-left:1.25em}.prose h3{font-size:1.2em;margin:.7em 0 .3em}.prose h4{font-size:1.05em;margin:.6em 0 .2em;font-family:var(--font-body);font-weight:600}
 .prose pre{background:var(--bg);border:1px solid var(--line2);border-radius:5px;padding:8px 10px;overflow:auto;font-size:.9em}
+.prose pre,.prose code{font-variant-ligatures:none}
 .prose blockquote{margin:.5em 0;padding:.1em .9em;border-left:3px solid var(--accent);color:var(--muted)}
 .tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:3}
 .tabs button{flex:1;border:0;border-radius:0;background:none;border-bottom:2px solid transparent;color:var(--muted);min-height:42px}
@@ -160,8 +161,8 @@ input[type=range]{width:100%;margin:0;height:28px;accent-color:var(--accent);bac
 @media (max-width:860px){
   #sim-root.has-panel,#sim-root.has-panel.panel-left{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(48vh,1fr) max-content auto;overflow-y:auto}
   #sim-root.has-panel.tall{grid-template-rows:62vh max-content auto}
-  .sim-stage,.panel-left .sim-stage{grid-column:1;grid-row:1;min-height:48vh}
-  .sim-dock,.panel-left .sim-dock{grid-column:1;grid-row:2}
+  .sim-stage,.has-panel.panel-left .sim-stage{grid-column:1;grid-row:1;min-height:48vh}
+  .sim-dock,.has-panel.panel-left .sim-dock{grid-column:1;grid-row:2}
   .sim-panel,.panel-left .sim-panel{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--line);overflow:visible;display:block}
   .sim-panel-top{max-height:none}.sim-panel-body{overflow:visible}
   .sim-over{max-width:calc(100% - 16px)}.sim-over.tl,.sim-over.bl{left:8px}.sim-over.tr,.sim-over.br{right:8px}

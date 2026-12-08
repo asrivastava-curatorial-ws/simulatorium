@@ -34,13 +34,13 @@ function attract() {
 }
 function paintBar(sub) {
   clear(actions);
-  const add = (label, onClick, opts = {}) => actions.append(h('button', { type: 'button', id: opts.id, hidden: opts.hidden, onclick: onClick }, label));
+  const add = (label, onClick, opts = {}) => actions.append(h('button', { type: 'button', id: opts.id, hidden: opts.hidden, title: label, onclick: onClick }, opts.short ? [h('span.long', label), h('span.short', opts.short)] : label));
   if (entry) {
     add('Guide', () => run.ctl.command('guide'), { id: 'btn-guide', hidden: !run || !run.hasGuide });
-    add('Science and sources', () => { run.ctl.pause(); scienceDialog(entry, run.files, { links: !cfg.kiosk, onClose: () => run && run.ctl && run.ctl.resume() }); });
-    add('Start again', () => run.restart(cfg.scene || null));
+    add('Science and sources', () => { run.ctl.pause(); scienceDialog(entry, run.files, { links: !cfg.kiosk, onClose: () => run && run.ctl && run.ctl.resume() }); }, { short: 'Science' });
+    add('Start again', () => run.restart(cfg.scene || null), { short: 'Restart' });
   }
-  if (!(cfg.kiosk && native.available)) add('Full screen', toggleFullscreen);
+  if (!(cfg.kiosk && native.available)) add('Full screen', toggleFullscreen, { short: 'Full' });
   title.textContent = entry ? entry.m.name : 'Simulatorium Player';
   const sc = entry && run && run.scene && sceneOf(entry, run.scene);
   const text = sub || (sc ? sc.name : '');
