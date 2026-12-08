@@ -36,6 +36,11 @@ export default async function main(sim) {
     for (const end of [0, 1]) { c.save(); if (end) { c.translate(w, hgt); c.rotate(Math.PI); } for (let k = 0; k < 8; k++) c.fillRect(6 * m, 10 + k * 14.5 + (k > 3 ? 6 : 0), 30 * m, 7); c.fillRect(300 * m, 22, 45 * m, 26); c.fillRect(300 * m, hgt - 48, 45 * m, 26);
       c.translate(62 * m, hgt / 2); c.rotate(Math.PI / 2); c.font = 'bold 60px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(end ? '27' : '09', 0, 0); c.restore(); } });
   slab(RW.len, RW.wid, 0, 0, flatMat({ map: rwTex }), 0.05);
+  { // runway lights keep the same size on the screen however far away, as real lights seem to: white edges, green threshold, red end, and a line of approach lights
+    const dots = (pts, color, size) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({ color, size, sizeAttenuation: false, fog: false })); m.frustumCulled = false; scene.add(m); };
+    const edge = [], green = [], redEnd = [], appr = []; for (let x = -RW.len / 2; x <= RW.len / 2; x += 60) for (const z of [-1, 1]) edge.push([x, 0.4, z * (RW.wid / 2 + 1)]);
+    for (let z = -RW.wid / 2; z <= RW.wid / 2; z += 3) { green.push([-RW.len / 2 - 2, 0.4, z]); redEnd.push([RW.len / 2 + 2, 0.4, z]); } for (let x = 30; x <= 420; x += 30) appr.push([-RW.len / 2 - x, 0.5, 0], [RW.len / 2 + x, 0.5, 0]);
+    dots(edge, '#fff6dc', 2.6); dots(green, '#4dff7a', 2.6); dots(redEnd, '#ff4433', 2.6); dots(appr, '#ffffff', 3.2); }
   const asphalt = flatMat({ color: '#4a4e50' }); slab(RW.len * 0.8, 12, 0, -95, asphalt); slab(12, 95, -300, -47, asphalt); slab(12, 95, 300, -47, asphalt); slab(200, 90, 0, -150, asphalt);
   const box = (w, hgt, d, x, z, color) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, hgt, d), new THREE.MeshLambertMaterial({ color })); m.position.set(x, hgt / 2, z); scene.add(m); return m; };
   box(40, 9, 30, -60, -215, '#b9b4a6'); box(40, 9, 30, -10, -215, '#a9b0b4'); box(30, 7, 22, 45, -212, '#c2b28f'); box(7, 22, 7, 95, -205, '#d8d4c8'); box(11, 4, 11, 95, -205, '#30363a').position.y = 24;
