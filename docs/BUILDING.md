@@ -54,7 +54,7 @@ npm run desktop:build                  # Simulatorium:         src-tauri/target/
 npm run player:build                   # Simulatorium Player:  the same folder
 ```
 
-On Linux this makes `.deb`, `.rpm` and `.AppImage` files; on Windows an installer (`-setup.exe`). The two apps differ only in `src-tauri/tauri.player.conf.json`: name, identifier, and the page they open.
+On Linux this makes `.deb`, `.rpm` and `.AppImage` files; on Windows an installer (`-setup.exe`). The two apps differ only in `src-tauri/tauri.player.conf.json`: name, identifier, and the page they open. Copy the first app's packages elsewhere before building the second: the second build clears the AppImage folder.
 
 To work on the shell with the pages reloading from `web/`:
 
