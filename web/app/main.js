@@ -7,6 +7,7 @@ import { CATEGORIES } from './manifest.js';
 import { THEMES } from '../runtime/themes.js';
 import { render } from '../runtime/md.js';
 import { native } from './native.js';
+import { startOffline, offlineStatus, keepEverything, installApp } from './offline.js';
 import { VERSION, REPOSITORY } from './version.js';
 
 const $ = (s) => document.querySelector(s);
@@ -184,6 +185,22 @@ function showSettings() {
   };
   const row = (label, note, control) => h('div.row', h('span', label, note ? h('small', note) : null), control);
   const vol = h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: settings.volume, 'aria-label': 'Volume', style: { width: '220px' }, oninput: () => change({ volume: +vol.value }) });
+  const offlineBox = h('section', { hidden: true });
+  const paintOffline = async () => {
+    const s = await offlineStatus();
+    if (!s) return;
+    const mb = (b) => (b / 1e6).toFixed(0) + ' MB', all = s.large.have === s.large.total;
+    const keep = h('button', { disabled: all, onclick: async () => {
+      keep.disabled = true;
+      try { await keepEverything((done, total) => { keep.textContent = `Fetching… ${done} of ${total}`; }); toast('Everything is kept on this device now.', 'good'); } catch (e) { toast(String(e.message || e), 'bad'); }
+      paintOffline();
+    } }, all ? 'Everything is kept' : `Keep everything (${mb(s.large.bytesTotal - s.large.bytesHave)} more)`);
+    clear(offlineBox).append(h('h2', 'Use without a network'),
+      row('This browser keeps Simulatorium on the device', `The 3D models of the Anatomical Atlas (${mb(s.large.bytesTotal)}) are kept when a collection is first opened, or all at once here. Kept so far: ${mb(s.large.bytesHave)}.`, keep),
+      s.standalone ? null : row('Install as an app', s.canInstall ? 'Adds Simulatorium to the home screen or the applications of this device.' : 'Use “Install app” or “Add to Home screen” in the menu of your browser.', h('button', { disabled: !s.canInstall, onclick: async () => { await installApp(); paintOffline(); } }, 'Install')));
+    offlineBox.hidden = false;
+  };
+  paintOffline();
   clear(page).append(h('div.page',
     h('h1', 'Settings'),
     h('section', h('h2', 'Appearance'),
@@ -194,6 +211,7 @@ function showSettings() {
       row('Volume', null, vol)),
     h('section', h('h2', 'Unattended displays'),
       row('Return to the catalogue when nobody has touched the screen for', 'For a display with the whole catalogue. For a station that shows one simulation only, use the Simulatorium Player.', seg([[0, 'Never'], [2, '2 min'], [3, '3 min'], [5, '5 min'], [10, '10 min']], settings.idleMinutes, (v) => change({ idleMinutes: v })))),
+    offlineBox,
     h('section', h('h2', 'Saved progress'),
       row('Forget finished experiments and other values that simulations saved on this device', null, h('button', { onclick: () => { clearSimData(); toast('Saved progress was cleared.', 'good'); } }, 'Clear'))),
     h('section', h('h2', 'About'),
@@ -262,3 +280,4 @@ async function showPacks() {
 document.getElementById('brand').addEventListener('click', () => go('#/'));
 addEventListener('hashchange', route);
 native.options().then((o) => { if (o.kiosk) kiosk = true; document.body.classList.toggle('kiosk', kiosk); route(); });
+startOffline();

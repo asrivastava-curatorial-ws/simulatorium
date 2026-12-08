@@ -294,7 +294,10 @@ export default async function main(sim) {
       if (renderer.xr.isPresenting) placeModelVR(); else kit.fit(systemBox);
     } catch (err) {
       console.error(err);
-      if (ticket === version) sim.status('Unable to open the model. Check WebGL support and reopen the collection.');
+      const unread = err instanceof TypeError || /fetch|network/i.test(String(err && err.message));
+      if (ticket === version) sim.status(unread
+        ? 'The 3D model of this collection could not be read. A browser keeps it on the device the first time it is opened with a network: connect once, or choose “Keep everything” in Settings.'
+        : 'Unable to open the model. Check WebGL support and reopen the collection.');
     }
   }
   function goHome() {

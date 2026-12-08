@@ -8,6 +8,7 @@ import { getSettings, read, write } from './store.js';
 import { loadCatalog, sceneOf } from './catalog.js';
 import { inspect, unzip } from './packs.js';
 import { native } from './native.js';
+import { startOffline } from './offline.js';
 
 const $ = (s) => document.querySelector(s);
 const page = $('#page'), actions = $('#actions'), crumb = $('#crumb'), title = $('#ptitle');
@@ -116,6 +117,7 @@ brand.addEventListener('pointerdown', () => { press = setTimeout(stationMenu, 30
 for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) brand.addEventListener(ev, () => clearTimeout(press));
 addEventListener('keydown', (e) => { if (e.ctrlKey && e.shiftKey && e.code === 'KeyM') stationMenu(); });
 
+startOffline();
 (async () => {
   Object.assign(cfg, Object.fromEntries(Object.entries(await native.options()).filter(([, v]) => v != null)));
   document.body.classList.toggle('kiosk', !!cfg.kiosk);

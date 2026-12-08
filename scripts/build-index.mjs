@@ -4,10 +4,12 @@
  *   web/runtime/modules.json   the runtime's modules, for the sandboxed frame of installed packs
  *   web/docs/                  the pack guide and API types, so that the app can show them offline
  *   web/examples/              the example packs of packs/examples as .simpack files
+ *   web/offline.json, web/sw.js  the file list and the service worker that keep the app in a browser for offline use
  * `node scripts/build-index.mjs --check` exits with an error if any of them is out of date. */
 import { readdirSync, readFileSync, writeFileSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { zipSync } from 'fflate';
 import { checkManifest, checkFiles } from '../web/app/manifest.js';
 
@@ -75,5 +77,23 @@ if (existsSync(exDir)) {
   }
 }
 put('web/examples/index.json', JSON.stringify({ packs }) + '\n');
+
+// ---- the licence of the app itself, for the copy that ships
+if (existsSync(join(root, 'LICENSE'))) put('web/licenses/Simulatorium-MIT.txt', readFileSync(join(root, 'LICENSE')));
+
+// ---- offline use in a browser: the list of files and the service worker
+// Everything except large media (3D models of a megabyte or more) is fetched when the app is installed; those when first used.
+const LARGE_FROM = 1024 * 1024;
+const all = walk(join(root, 'web')).filter((p) => p !== 'sw.js' && p !== 'offline.json');
+const core = [], large = [], sum = createHash('sha256');
+for (const p of all) {
+  const buf = readFileSync(join(root, 'web', p)), hash = createHash('sha256').update(buf).digest('hex');
+  sum.update(p + ':' + hash + '\n');
+  if (buf.length >= LARGE_FROM && !/\.(m?js|css|html|json|md|txt|woff2)$/.test(p)) large.push({ path: p, hash: hash.slice(0, 16), size: buf.length }); else core.push(p);
+}
+const template = readFileSync(join(root, 'scripts/sw.template.js'), 'utf8');
+const version = createHash('sha256').update(sum.digest('hex') + template + large.map((f) => f.path).join('\n')).digest('hex').slice(0, 12);
+put('web/offline.json', JSON.stringify({ version, core, large }) + '\n');
+put('web/sw.js', template.replace('__VERSION__', version));
 if (check && stale) { console.error('Run "npm run index".'); process.exit(1); }
-console.log(`${sims.length} built-in simulations, ${packs.length} example packs.`);
+console.log(`${sims.length} built-in simulations, ${packs.length} example packs, ${core.length + large.length} files (version ${version}).`);
