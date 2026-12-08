@@ -157,8 +157,8 @@ input[type=range]{width:100%;margin:0;height:28px;accent-color:var(--accent);bac
 @media (max-width:720px){.term-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.term-chips button{flex:none}}
 
 @media (max-width:860px){
-  #sim-root.has-panel,#sim-root.has-panel.panel-left{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(48vh,1fr) auto auto;overflow-y:auto}
-  #sim-root.has-panel.tall{grid-template-rows:62vh auto auto}
+  #sim-root.has-panel,#sim-root.has-panel.panel-left{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(48vh,1fr) max-content auto;overflow-y:auto}
+  #sim-root.has-panel.tall{grid-template-rows:62vh max-content auto}
   .sim-stage,.panel-left .sim-stage{grid-column:1;grid-row:1;min-height:48vh}
   .sim-dock,.panel-left .sim-dock{grid-column:1;grid-row:2}
   .sim-panel,.panel-left .sim-panel{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--line);overflow:visible;display:block}
