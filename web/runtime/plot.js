@@ -114,7 +114,7 @@ export function createPlot(sim, parent, o = {}) {
     for (const r of refs) {
       ctx.strokeStyle = colour(r.color ?? 'muted'); ctx.setLineDash(r.dash || [5, 4]); ctx.lineWidth = 1; ctx.beginPath();
       if (r.y != null) { const y = sy(r.axis || 'y')(r.y); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); if (r.label) { ctx.fillStyle = ctx.strokeStyle; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText(r.label, L + pw - 4, y - 2); } }
-      else if (r.x != null) { const x = sx(r.x); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); if (r.label) { ctx.fillStyle = ctx.strokeStyle; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(r.label, x + 4, T + 3); } }
+      else if (r.x != null) { const x = sx(r.x); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); if (r.label) { ctx.fillStyle = ctx.strokeStyle; const right = x > L + pw * 0.6; ctx.textAlign = right ? 'right' : 'left'; ctx.textBaseline = 'top'; ctx.fillText(r.label, x + (right ? -4 : 4), T + 3); } }
       ctx.stroke(); ctx.setLineDash([]);
     }
     for (const s of series) {
