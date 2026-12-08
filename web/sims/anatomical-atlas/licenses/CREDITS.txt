@@ -1,0 +1,49 @@
+Anatomical Atlas 1.1.0
+
+WHOLE-BODY REFERENCE
+Z-Anatomy by Gauthier Kervyn, Marcin Zielinski and contributors.
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+Derived from BodyParts3D, © The Database Center for Life Science (DBCLS).
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html
+Mitsuhashi et al., BodyParts3D: 3D structure database for anatomical concepts.
+DOI 10.1093/nar/gkn613.
+The attribution accompanying this derivative cites the original BodyParts3D
+CC BY-SA 2.1 Japan grant: https://creativecommons.org/licenses/by-sa/2.1/jp/
+Converted GLBs from ArianArsenal/anatomy-explorer, commit
+8375d6ce7fec36e677c0eda66cae829ba55a4717, public/models.
+https://github.com/ArianArsenal/anatomy-explorer/tree/8375d6ce7fec36e677c0eda66cae829ba55a4717/public/models
+The seven converted model files are redistributed unchanged under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Our catalogue regroups nodes into exhibit collections and expands .l/.r to left/right.
+System plates rendered from these models are also CC BY-SA 4.0.
+Labels are inherited from the model; the atlas shows one adult male reference.
+
+BONE SPECIMENS
+Human Long Bone Dataset for csg-toolkit (2022). Andreas Bertsatos, Nefeli
+Garoufi, Konstantina Athanasopoulou and Maria-Eleni Chovalopoulou, National
+and Kapodistrian University of Athens. Athens modern reference skeletal collection.
+https://doi.org/10.5281/zenodo.6614647
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source archive "Long Bone Dataset.zip", md5 ca22c107123cce5c2225d93be05831ef.
+Left femur, humerus, tibia and ulna from ABH074. For this exhibit meshes were
+decimated, rotated to their principal axes, arranged on a tray and exported to
+GLB with resized photographs and their source UV coordinates. The tray has its
+own display orientation and does not represent the bones' in-body positions.
+The specimen plate derives from these models under CC BY 4.0.
+
+SOFTWARE
+Exhibit interface and launcher: MIT, see Exhibit-MIT.txt.
+Three.js r175, Three.js authors, MIT, see three.txt.
+Embedded meshoptimizer decoder, Arseny Kapoulkine, MIT, see meshoptimizer.txt.
+AppImage type-2 runtime release 20251108, upstream at
+https://github.com/AppImage/type2-runtime/tree/20251108
+The EXE and Linux launcher include the Go standard library (Go-BSD.txt).
+
+HUMAN REFERENCE ATLAS
+Female reproductive organs, mammary glands, spleen, thymus, palatine tonsils and
+mesenteric lymph node: Human Reference Atlas, CC BY 4.0. Original GLBs and
+coordinate systems retained. See hra-sources.json for individual pinned source
+URLs and SHA-256 digests, and hra/ for the creators, reviewers, acquisition
+methods and anatomical crosswalk for each model. Rendered collection plates
+derive from these models under CC BY 4.0. The exocrine collection reuses the
+Z-Anatomy gland and duct meshes in their original body coordinates.

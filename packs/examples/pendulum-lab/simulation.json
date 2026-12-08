@@ -1,0 +1,16 @@
+{
+  "simulatorium": 1,
+  "id": "pendulum-lab",
+  "name": "Pendulum Lab",
+  "version": "1.0.0",
+  "author": "Simulatorium examples",
+  "license": "MIT",
+  "category": "physics",
+  "blurb": "A real pendulum at any swing: measure its period on Earth, the Moon, Mars and Jupiter.",
+  "description": "Swing a pendulum of any length from any angle and measure its period. The simulation solves the full equation of motion, so large swings take visibly longer than the small-angle formula predicts. Three guided experiments explore amplitude, length and gravity.\n\nThis is one of the example packs: export it from **Your simulations** to see how a simulation is written.",
+  "entry": "main.js",
+  "plate": "plate.svg",
+  "science": "science.md",
+  "minutes": 5,
+  "tags": ["Guided", "Example"]
+}

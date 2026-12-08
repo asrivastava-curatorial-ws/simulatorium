@@ -1,0 +1,62 @@
+{
+  "hra-fallopian-tube-female-left": {
+    "collection": "female",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/fallopian-tube-female-left/v1.2/raw/3d-vh-f-fallopian-tube-l.glb",
+    "sha256": "34817c498e038b599b338f8a35e6c1b3cbda576255c4f2ecca6d9efdebac6c15"
+  },
+  "hra-fallopian-tube-female-right": {
+    "collection": "female",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/fallopian-tube-female-right/v1.2/raw/3d-vh-f-fallopian-tube-r.glb",
+    "sha256": "eec911de07307d1a27cfe27c939e3f3562590e5c419e27decaf3b1d7b13ab038"
+  },
+  "hra-lymph-node-male": {
+    "collection": "lymphatic",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/lymph-node-male/v1.3/raw/3d-nih-m-lymph-node.glb",
+    "sha256": "b3b21442de6efc5f6db7d905e80af333df4d07f10d121c16c4475313730ca6f8"
+  },
+  "hra-mammary-gland-female-left": {
+    "collection": "mammary",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/mammary-gland-female-left/v1.1/raw/3d-vh-f-mammary-gland-l.glb",
+    "sha256": "e279f2dacb93d44b59dade4f52ed209ddffc1600f228bd544d464dc50663d7d5"
+  },
+  "hra-mammary-gland-female-right": {
+    "collection": "mammary",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/mammary-gland-female-right/v1.1/raw/3d-vh-f-mammary-gland-r.glb",
+    "sha256": "07d176a3a93761e63de47f86628617e763973cb983ce77d92ec62e8f00a1e1db"
+  },
+  "hra-ovary-female-left": {
+    "collection": "female",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/ovary-female-left/v1.2/raw/3d-vh-f-ovary-l.glb",
+    "sha256": "defd5cdc4b053b4e92193c5864bab2abae1807864ffde8bde7a7cb57f4736609"
+  },
+  "hra-ovary-female-right": {
+    "collection": "female",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/ovary-female-right/v1.2/raw/3d-vh-f-ovary-r.glb",
+    "sha256": "381df741bf3d2511716e68db3ff70d94c0eda770d28a503af2d9fcb7b65113f8"
+  },
+  "hra-palatine-tonsil-male-left": {
+    "collection": "lymphatic",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/palatine-tonsil-male-left/v1.2/raw/3d-vh-m-palatine-tonsil-l.glb",
+    "sha256": "6bacedee00b821f05f24a06a434f867814ca233d2ec1b898bc8344c56aa7be80"
+  },
+  "hra-palatine-tonsil-male-right": {
+    "collection": "lymphatic",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/palatine-tonsil-male-right/v1.2/raw/3d-vh-m-palatine-tonsil-r.glb",
+    "sha256": "7164e38f8cdbee2d6f107ce63bb666e52786871e78bd6724e9200a71eea59961"
+  },
+  "hra-spleen-male": {
+    "collection": "lymphatic",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/spleen-male/v1.3/raw/3d-vh-m-spleen.glb",
+    "sha256": "826012b9dc6b69064b76c3aabbce32a2baa32d1f97fde3e88a015f399c9040b8"
+  },
+  "hra-thymus-male": {
+    "collection": "lymphatic",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/thymus-male/v1.3/raw/3d-vh-m-thymus.glb",
+    "sha256": "33119356ac2a1108bf8aeec7d27ab908213464e0dd4a8e0bd390f40a8848c933"
+  },
+  "hra-uterus-female": {
+    "collection": "female",
+    "url": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/3489e89d03ef443e3c017902b5776c0764853394/digital-objects/ref-organ/uterus-female/v1.2/raw/3d-vh-f-uterus.glb",
+    "sha256": "41014d2b222c2dbbe8d1cc38206b0099ce76d79659a9fdea9f28b8c7d669b864"
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Simulatorium</title>
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="runtime/fonts.css">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<header id="bar">
+  <div class="bar-left"><button id="brand" title="All simulations"><b>◈</b> <span>Simulatorium</span></button><span id="crumb" hidden></span></div>
+  <div class="bar-right" id="actions"></div>
+</header>
+<main id="page"></main>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:24px">Simulatorium needs JavaScript.</p></noscript>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>

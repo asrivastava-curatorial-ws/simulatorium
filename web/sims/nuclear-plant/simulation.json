@@ -1,0 +1,20 @@
+{
+  "simulatorium": 1,
+  "id": "nuclear-plant",
+  "name": "Nuclear Power Plant",
+  "version": "1.0.0",
+  "author": "Abhisht Srivastava",
+  "license": "MIT",
+  "category": "energy",
+  "blurb": "Run a reactor from the control room: rods, boron, pumps and turbine — and see what each safety system is for.",
+  "description": "Operate a nuclear power plant. Raise and lower the power, trip the reactor and watch the decay heat that cannot be switched off, follow xenon poisoning for two days in a minute, lose every electrical supply, or break a pipe.\n\nTwo reactors are modelled: **PHWR-700**, the Indian pressurised heavy-water reactor with natural-uranium fuel in 392 pressure tubes, and **VVER-1000**, the pressurised light-water reactor of Kudankulam. They behave differently — steam bubbles add reactivity in one and remove it in the other — and the simulation shows why each has the safety systems it has.",
+  "entry": "main.js",
+  "science": "science.md",
+  "minutes": 10,
+  "tags": ["Guided"],
+  "sceneLabel": "reactors",
+  "scenes": [
+    { "id": "phwr-700", "name": "PHWR-700", "blurb": "Pressurised heavy-water reactor, 700 MWe" },
+    { "id": "vver-1000", "name": "VVER-1000", "blurb": "Pressurised light-water reactor, 1000 MWe" }
+  ]
+}

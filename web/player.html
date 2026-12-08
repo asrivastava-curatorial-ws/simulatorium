@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Simulatorium Player</title>
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="runtime/fonts.css">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body class="player">
+<header id="bar">
+  <div class="bar-left"><span id="brand" class="static"><b>◈</b> <span id="ptitle">Simulatorium Player</span></span><span id="crumb" hidden></span></div>
+  <div class="bar-right" id="actions"></div>
+</header>
+<main id="page"></main>
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="app/player.js"></script>
+</body>
+</html>
