@@ -1,0 +1,17 @@
+{
+  "simulatorium": 1,
+  "id": "planetarium",
+  "name": "Planetarium",
+  "version": "1.0.0",
+  "author": "Abhisht Srivastava",
+  "license": "MIT",
+  "category": "space",
+  "blurb": "The sky from anywhere on Earth, at any moment: stars, constellations, planets, eclipses, a dome view, and VR.",
+  "description": "Five thousand stars in their true places and colours, the 88 constellations with names in Latin, English and Hindi, the Milky Way, and the Sun, Moon and planets where they really are, for any date and any place on Earth.\n\nRun time forward to watch the sky wheel round the Pole Star, see Mars loop backwards among the stars, trace the Sun's figure of eight through the year, and jump to the next eclipse. Switch to the **whole-sky disc** to project on a planetarium dome, or put on a headset and stand under the sky in **VR**.",
+  "entry": "main.js",
+  "science": "science.md",
+  "uses": ["three", "astronomy-engine"],
+  "vr": true,
+  "minutes": 10,
+  "tags": ["Guided", "VR", "Dome"]
+}
