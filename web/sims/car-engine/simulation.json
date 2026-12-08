@@ -1,0 +1,26 @@
+{
+  "simulatorium": 1,
+  "id": "car-engine",
+  "name": "Piston Engine",
+  "version": "1.0.0",
+  "author": "Abhisht Srivastava",
+  "license": "MIT",
+  "category": "machines",
+  "blurb": "A four-stroke engine in slow motion, with real thermodynamics: spark, mixture, knock, torque, efficiency and sound.",
+  "description": "Watch one cylinder breathe, squeeze, burn and exhaust, while the model computes pressure and temperature for the speed and load you set, half a degree of crank angle at a time.\n\nMove the spark and find the best timing. Raise the compression until the engine knocks, then cure it with a better fuel. Run it lean, rich, on ethanol, CNG or hydrogen. Measure its torque and power curve, let it rev freely, and hear how a single, a straight six, a V-twin and a V8 differ.",
+  "entry": "main.js",
+  "science": "science.md",
+  "minutes": 10,
+  "tags": ["Guided", "Sound"],
+  "sceneLabel": "engines",
+  "scenes": [
+    { "id": "i4", "name": "Family car four", "blurb": "1.5 litre petrol" },
+    { "id": "single", "name": "Motorcycle single", "blurb": "110 cc" },
+    { "id": "i3", "name": "Three cylinders", "blurb": "1.0 litre petrol" },
+    { "id": "diesel", "name": "Turbo-diesel four", "blurb": "2.2 litre" },
+    { "id": "i6", "name": "Straight six", "blurb": "3.0 litre" },
+    { "id": "boxer", "name": "Flat four", "blurb": "2.0 litre boxer" },
+    { "id": "vtwin", "name": "V-twin", "blurb": "1200 cc at 45°" },
+    { "id": "v8", "name": "V8", "blurb": "5.0 litre, cross-plane crank" }
+  ]
+}
