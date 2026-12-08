@@ -9,6 +9,7 @@
   "blurb": "Run a dam: meet the demand for power, carry the reservoir through a monsoon year, pass a flood, and hold the frequency.",
   "description": "Three plants, three kinds of turbine: a storage dam with **Francis** turbines at its foot, a mountain reservoir driving **Pelton** wheels half a kilometre below, and a river barrage with **Kaplan** turbines.\n\nSet the power or the gates, start and stop units, and see head, flow and efficiency respond. Let a monsoon year pass in minutes and decide how much water to keep. Close the gates too fast and feel water hammer. Cut a unit off the grid and watch its governor fight for 50 Hz.",
   "entry": "main.js",
+  "plate": "plate.webp",
   "science": "science.md",
   "minutes": 10,
   "tags": ["Guided"],

@@ -9,6 +9,7 @@
   "blurb": "Run containers on a practice computer: pull images, see their shared layers, publish ports, join networks, keep data in volumes.",
   "description": "A safe computer with Docker on it. The terminal takes the commands people use every day: run, ps, images, pull, build, exec, logs, stop, rm, network, volume, system df and docker compose.\n\nThe picture shows what they do: the registry that images come from, the layers every image is stacked from (and which of them are shared), each container with its ports, its networks and its volumes, and every request travelling between them. A small project folder with a Dockerfile and a Compose file is there to edit and build.",
   "entry": "main.js",
+  "plate": "plate.webp",
   "science": "science.md",
   "minutes": 15,
   "tags": ["Guided", "Terminal"],

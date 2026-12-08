@@ -9,6 +9,7 @@
   "blurb": "Type SQL and watch a database work: which rows it reads, how an index shortens the search, how locks and the log keep data safe.",
   "description": "A small relational database holding the records of an imaginary science museum. Ask questions in SQL (SELECT with joins, grouping and sorting; INSERT, UPDATE, DELETE; CREATE TABLE and CREATE INDEX) and the picture shows what the database had to do: every row it read, the path it took down an index tree, the plan it chose.\n\nTwo sessions share the database, so you can see what transactions are for: nobody sees half-finished work, a second writer waits for the first, a deadlock is detected and broken. Pull the plug, and watch committed changes come back from the write-ahead log while unfinished ones disappear.",
   "entry": "main.js",
+  "plate": "plate.webp",
   "science": "science.md",
   "minutes": 15,
   "tags": ["Guided", "Terminal"],

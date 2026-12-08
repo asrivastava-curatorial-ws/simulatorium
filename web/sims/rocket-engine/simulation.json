@@ -9,6 +9,7 @@
   "blurb": "Design a liquid rocket engine, burn real propellants to equilibrium, and fly it from the launch pad to vacuum.",
   "description": "Pick the propellants, the mixture ratio, the chamber pressure and the nozzle. The model burns them to chemical equilibrium and expands the gas through the nozzle with the same method as NASA's CEA program, so the temperatures, exhaust speeds and specific impulse are those an engineer would calculate.\n\nWatch the plume change from the launch pad to vacuum, find out why the best mixture is not the one that burns completely, and compare your results with **Vikas**, **CE-20**, the **Space Shuttle main engine**, the **F-1** and the **RD-180**.",
   "entry": "main.js",
+  "plate": "plate.webp",
   "science": "science.md",
   "minutes": 8,
   "tags": ["Guided", "Sound"],

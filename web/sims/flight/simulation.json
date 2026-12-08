@@ -9,6 +9,7 @@
   "blurb": "Fly a four-seat trainer with real flight dynamics: take off, turn, stall, and land, from sea level or from Leh.",
   "description": "A light aeroplane of the Cessna 172 class with a full six-degrees-of-freedom flight model: lift, drag and stability from the published aerodynamic derivatives of the type, a propeller, springy wheels, wind, and thin mountain air.\n\nFly from the cockpit with working instruments, from behind, or watch from the tower. Guided lessons take you through the effects of the controls, the take-off, the stall and the landing, and the debrief tells you how hard you touched down. Works with mouse, touch, keyboard, gamepad and VR headset.",
   "entry": "main.js",
+  "plate": "plate.webp",
   "science": "science.md",
   "uses": ["three"],
   "vr": true,

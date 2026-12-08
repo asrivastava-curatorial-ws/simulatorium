@@ -9,6 +9,7 @@
   "blurb": "Gather the one hydrogen atom in 6,700 that is deuterium, by the two processes India's heavy water plants use.",
   "description": "Heavy water moderates and cools pressurised heavy-water reactors. It is made by gathering deuterium, tray by tray, in tall exchange towers.\n\nRun both industrial processes: **hydrogen sulphide – water** exchange between a cold and a hot tower, and **ammonia – hydrogen** exchange fed by the synthesis gas of a fertiliser plant. Change temperatures, flows and the number of trays, watch the towers fill with deuterium over days, and find out why each process is built the way it is.",
   "entry": "main.js",
+  "plate": "plate.webp",
   "science": "science.md",
   "minutes": 8,
   "tags": ["Guided"],

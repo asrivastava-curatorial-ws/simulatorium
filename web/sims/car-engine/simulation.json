@@ -9,6 +9,7 @@
   "blurb": "A four-stroke engine in slow motion, with real thermodynamics: spark, mixture, knock, torque, efficiency and sound.",
   "description": "Watch one cylinder breathe, squeeze, burn and exhaust, while the model computes pressure and temperature for the speed and load you set, half a degree of crank angle at a time.\n\nMove the spark and find the best timing. Raise the compression until the engine knocks, then cure it with a better fuel. Run it lean, rich, on ethanol, CNG or hydrogen. Measure its torque and power curve, let it rev freely, and hear how a single, a straight six, a V-twin and a V8 differ.",
   "entry": "main.js",
+  "plate": "plate.webp",
   "science": "science.md",
   "minutes": 10,
   "tags": ["Guided", "Sound"],
