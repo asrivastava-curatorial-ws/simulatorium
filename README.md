@@ -103,7 +103,7 @@ They are teaching models. They are not tools for design, plant operation, flight
 | --- | --- |
 | The models and the runtime | tested by `npm test` on every change |
 | Chromium-based browsers, desktop and phone-sized | every simulation, the Player, added packs and offline use opened and exercised automatically in headless Chrome |
-| The Linux desktop apps | built on Ubuntu 24.04 and run: catalogue, simulations, 3D, Player and kiosk options, packs, export, the built-in web server |
+| The Linux desktop apps | built on Ubuntu 24.04, installed from the `.deb` files and run on a virtual screen with software rendering: catalogue, simulations, 3D, Player and kiosk options, packs, export, the built-in web server. Not yet run on a desktop with a graphics card |
 | Windows | the installer is built by the release workflow; it has not been run by the author of this version |
 | Android | a build workflow exists and is marked experimental; the tested route for phones and tablets is the browser |
 | VR headsets | written to the WebXR standard; not yet tried on a physical headset |
