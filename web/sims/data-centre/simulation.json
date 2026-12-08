@@ -1,0 +1,15 @@
+{
+  "simulatorium": 1,
+  "id": "data-centre",
+  "name": "Data Centre",
+  "version": "1.0.0",
+  "author": "Abhisht Srivastava",
+  "license": "MIT",
+  "category": "computing",
+  "blurb": "Follow every kilowatt from the grid to the servers and out as heat. Tune the cooling, then survive a power cut.",
+  "description": "Behind every search, video and chatbot is a hall of servers that turns electricity into computing and heat. Run one: choose the number of racks and how hard they work, how the air is managed, what kind of cooling plant you build, and how much spare equipment stands by.\n\nSee where the power goes and what the bill, the carbon and the water come to over a year in four climates. Then cut the grid supply and watch batteries, generators and chillers race the rising temperature.",
+  "entry": "main.js",
+  "science": "science.md",
+  "minutes": 8,
+  "tags": ["Guided"]
+}
