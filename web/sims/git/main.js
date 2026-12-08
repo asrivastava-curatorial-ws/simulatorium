@@ -16,7 +16,8 @@ export default function main(sim) {
   const term = ui.dock().terminal({ height: 262, prompt: '$ ', placeholder: 'type a command, for example: git status',
     complete: (line) => { const w = line.split(' '), last = w[w.length - 1], head = w.slice(0, -1).join(' '), r = S.repo; const pool = w.length === 1 ? ['git', 'ls', 'cat', 'echo', 'touch', 'rm', 'mv', 'help', 'clear'] : w.length === 2 && w[0] === 'git' ? SUBS : [...Object.keys(r.heads), ...Object.keys(r.work), ...Object.keys(r.tags), ...Object.entries(r.remoteRefs).flatMap(([n, m]) => Object.keys(m).map((b) => n + '/' + b))]; return [...new Set(pool)].filter((x) => x.startsWith(last)).map((x) => (head ? head + ' ' : '') + x); },
     onCommand: (line) => { if (line.trim() === 'clear') { term.clear(); return; } for (const [t, c] of S.run(line)) term.print(t, c || 'out'); refreshFiles(); } });
-  const chips = () => term.chips([{ label: 'git status' }, { label: 'git add .' }, { label: 'commit…', insert: 'git commit -m ""' }, { label: 'git log --oneline' }, { label: 'git diff' }, { label: 'branch…', insert: 'git switch -c ' }, { label: 'merge…', insert: 'git merge ' }, { label: 'git pull' }, { label: 'git push' }, { label: 'help' }]);
+  let lessonChips = null; const short = (c) => (c.length > 34 ? c.slice(0, 32) + '…' : c);
+  const chips = () => term.chips(lessonChips ? lessonChips.map((c) => ({ label: short(c), cmd: c, title: c })) : [{ label: 'git status' }, { label: 'git add .' }, { label: 'commit…', insert: 'git commit -m ""' }, { label: 'git log --oneline' }, { label: 'git diff' }, { label: 'branch…', insert: 'git switch -c ' }, { label: 'merge…', insert: 'git merge ' }, { label: 'git pull' }, { label: 'git push' }, { label: 'help' }]);
   chips(); term.print('This is a practice repository. Nothing here can break. Type help for a list of commands.', 'dim');
 
   // ------------------------------------------------------------------ panel: situation, file editor, colleague
@@ -114,43 +115,44 @@ export default function main(sim) {
 
   // ------------------------------------------------------------------ guided lessons
   const start = (kind, more) => () => { S = scenario(kind); term.clear(); term.print('A fresh practice repository.', 'dim'); refreshFiles(); sel = null; if (more) more(); };
-  const r = () => S.repo;
+  const r = () => S.repo, T = (text, done, ...cmds) => ({ text, done, enter: () => { lessonChips = cmds.length ? cmds : null; chips(); } });
   sim.guide({
-    intro: 'Git remembers every version of a project and lets many people work on it at once. Type the commands at the bottom, or tap the buttons above the keyboard line.',
+    intro: 'Git remembers every version of a project and lets many people work on it at once. Type the commands at the bottom, or tap the buttons above the typing line.',
+    onFinish: () => { lessonChips = null; chips(); }, onStop: () => { lessonChips = null; chips(); },
     experiments: [
       { id: 'first', title: 'Your first commit', minutes: 4, level: 'starter', setup: start('empty'),
         steps: [
-          { text: 'This folder has two files and no history. Turn it into a repository: type **git init**.', done: () => r().inited },
-          { text: 'Ask Git what it sees: **git status**. Both files are *untracked*. Put one on the stage: **git add README.md**.', done: () => 'README.md' in r().index },
-          { text: 'The staging area holds what the next snapshot will contain. Take the snapshot: **git commit -m "Start the project"**.', done: () => !!r().head },
-          { text: 'A commit is a snapshot of every staged file, with a message and a name (the seven letters and digits). Now **git add notes.txt** and commit that too.', done: () => r().head && 'notes.txt' in r().tree(r().head) },
-          { text: 'Under **Edit a file** on the right, change notes.txt and press Save. Then try **git status** and **git diff**.', done: () => r().status().unstaged.length > 0 },
-          { text: 'Record the change in one step: **git commit -am "Update the notes"** (-a stages every changed file Git already tracks).', done: () => r().status().clean && r().objects.size >= 3 },
+          T('This folder has two files and no history. Turn it into a repository: type **git init**.', () => r().inited, 'git init'),
+          T('Ask Git what it sees: **git status**. Both files are *untracked*. Put one on the stage: **git add README.md**.', () => 'README.md' in r().index, 'git status', 'git add README.md'),
+          T('The staging area holds what the next snapshot will contain. Take the snapshot: **git commit -m "Start the project"**.', () => !!r().head, 'git commit -m "Start the project"'),
+          T('A commit is a snapshot of every staged file, with a message and a name (the seven letters and digits). Now **git add notes.txt** and commit that too.', () => r().head && 'notes.txt' in r().tree(r().head), 'git add notes.txt', 'git commit -m "Add the notes"'),
+          T('Change a file: under **Edit a file** on the right, alter notes.txt and press Save (or tap the first button below). Then try **git status** and **git diff**.', () => r().status().unstaged.length > 0, 'echo "- visit the museum" >> notes.txt', 'git status', 'git diff'),
+          T('Record the change in one step: **git commit -am "Update the notes"** (-a stages every changed file Git already tracks).', () => r().status().clean && r().objects.size >= 3, 'git commit -am "Update the notes"'),
         ],
         outro: 'Three places: the working folder you edit, the staging area you fill with git add, and the history you extend with git commit. Type git log --oneline to see it.' },
       { id: 'branch', title: 'Branch and merge', minutes: 4, level: 'starter', setup: start('project'),
         steps: [
-          { text: 'A branch is a movable name for a commit. Make one and step onto it: **git switch -c cafe**.', done: () => r().branch === 'cafe' },
-          { text: 'Create a file here: **echo "Coffee and samosas" > cafe.txt**, then **git add cafe.txt** and **git commit -m "Add the cafe"**.', done: () => r().branch === 'cafe' && 'cafe.txt' in r().tree(r().head) },
-          { text: 'Only the cafe label moved. Go back: **git switch main**, and look at the files with **ls**. The cafe is gone from the folder, safe on its branch.', done: () => r().branch === 'main' },
-          { text: 'Bring the work in: **git merge cafe**. Because main had not moved, Git simply slides the label forward: a *fast-forward*.', done: () => r().branch === 'main' && 'cafe.txt' in r().tree(r().head) },
-          { text: 'A colleague\'s branch is waiting on the server. **git merge origin/audio-tour**. This time both sides have new commits, so Git makes a *merge commit* with two parents.', done: () => r().get(r().head)?.parents.length === 2 },
+          T('A branch is a movable name for a commit. Make one and step onto it: **git switch -c cafe**.', () => r().branch === 'cafe', 'git switch -c cafe'),
+          T('Create a file here: **echo "Coffee and samosas" > cafe.txt**, then **git add cafe.txt** and **git commit -m "Add the cafe"**.', () => r().branch === 'cafe' && 'cafe.txt' in r().tree(r().head), 'echo "Coffee and samosas" > cafe.txt', 'git add cafe.txt', 'git commit -m "Add the cafe"'),
+          T('Only the cafe label moved. Go back: **git switch main**, and look at the files with **ls**. The cafe is gone from the folder, safe on its branch.', () => r().branch === 'main', 'git switch main', 'ls'),
+          T('Bring the work in: **git merge cafe**. Because main had not moved, Git simply slides the label forward: a *fast-forward*.', () => r().branch === 'main' && 'cafe.txt' in r().tree(r().head), 'git merge cafe'),
+          T('A colleague\'s branch is waiting on the server. **git merge origin/audio-tour**. This time both sides have new commits, so Git makes a *merge commit* with two parents.', () => r().get(r().head)?.parents.length === 2, 'git merge origin/audio-tour'),
         ],
         outro: 'Tap any circle in the picture to see what that commit holds. Branches cost nothing in Git: make one for every idea.' },
       { id: 'conflict', title: 'Two people, one line', minutes: 4, level: 'intermediate', setup: start('project', () => { S.colleague('Open an hour earlier', (t) => { t['hours.txt'] = 'Open every day\n08:30 to 18:00\n'; }); }),
         steps: [
-          { text: 'Asha has just pushed a change to hours.txt on the server (top picture). You do not have it yet. Edit **hours.txt** yourself on the right: change the times to **10:00 to 17:00** and Save.', done: () => /10:00/.test(r().work['hours.txt'] || '') },
-          { text: 'Commit it: **git commit -am "Shorter hours"**. Then try to share it: **git push**.', done: () => r().objects.size >= 7 && r().status().clean && r().get(r().head).msg !== 'Add the space gallery' },
-          { text: 'Rejected: the server has work you lack. Fetch and merge it: **git pull**.', done: () => !!r().merging },
-          { text: 'A conflict: you both changed the same line, and Git will not guess. Open hours.txt on the right (press Reload). Delete the three marker lines and keep the hours you want. Save.', done: () => r().merging && !/^[<=>]{7}/m.test(r().work['hours.txt'] || '') },
-          { text: 'Tell Git it is settled: **git add hours.txt**, then **git commit** to finish the merge, and **git push**.', done: () => !r().merging && S.origin.heads.main === r().head },
+          T('Asha has just pushed a change to hours.txt on the server (top picture). You do not have it yet. Change **hours.txt** yourself: on the right, set the times to **10:00 to 17:00** and Save (or tap the two buttons below).', () => /10:00/.test(r().work['hours.txt'] || ''), 'echo "Open every day" > hours.txt', 'echo "10:00 to 17:00" >> hours.txt'),
+          T('Commit it: **git commit -am "Shorter hours"**. Then try to share it: **git push**.', () => r().objects.size >= 7 && r().status().clean && r().get(r().head).msg !== 'Add the space gallery', 'git commit -am "Shorter hours"', 'git push'),
+          T('Rejected: the server has work you lack. Fetch and merge it: **git pull**.', () => !!r().merging, 'git pull'),
+          T('A conflict: you both changed the same line, and Git will not guess. Open hours.txt on the right (press Reload), delete the three marker lines, keep the hours you want and Save. Or rewrite the file with the buttons below.', () => r().merging && !/^[<=>]{7}/m.test(r().work['hours.txt'] || ''), 'cat hours.txt', 'echo "Open every day" > hours.txt', 'echo "09:00 to 17:00" >> hours.txt'),
+          T('Tell Git it is settled: **git add hours.txt**, then **git commit** to finish the merge, and **git push**.', () => !r().merging && S.origin.heads.main === r().head, 'git add hours.txt', 'git commit', 'git push'),
         ],
         outro: 'Conflicts are not errors. They are Git asking a question only a person can answer.' },
       { id: 'undo', title: 'Undo', minutes: 3, level: 'intermediate', setup: start('project'),
         steps: [
-          { text: 'Make a mistake on purpose: **echo "oops" > exhibits.txt** and **git commit -am "Tidy the list"**.', done: () => /oops/.test(r().tree(r().head)['exhibits.txt'] || '') },
-          { text: 'It has not been pushed, so you may simply step back: **git reset --hard HEAD~1**. HEAD~1 means "the commit before this one".', done: () => !/oops/.test(r().tree(r().head)['exhibits.txt'] || '') && r().reflog.some((e) => /reset/.test(e.msg)) },
-          { text: 'The commit is not destroyed: **git reflog** lists everywhere HEAD has been. Now undo a commit that *has* been shared, the safe way: **git revert HEAD**.', done: () => /^Revert/.test(r().get(r().head).msg) },
+          T('Make a mistake on purpose: **echo "oops" > exhibits.txt** and **git commit -am "Tidy the list"**.', () => /oops/.test(r().tree(r().head)['exhibits.txt'] || ''), 'echo "oops" > exhibits.txt', 'git commit -am "Tidy the list"'),
+          T('It has not been pushed, so you may simply step back: **git reset --hard HEAD~1**. HEAD~1 means "the commit before this one".', () => !/oops/.test(r().tree(r().head)['exhibits.txt'] || '') && r().reflog.some((e) => /reset/.test(e.msg)), 'git reset --hard HEAD~1'),
+          T('The commit is not destroyed: **git reflog** lists everywhere HEAD has been. Now undo a commit that *has* been shared, the safe way: **git revert HEAD**.', () => /^Revert/.test(r().get(r().head).msg), 'git reflog', 'git revert HEAD'),
         ],
         outro: 'reset rewrites your own history; revert adds a new commit that cancels an old one. Use revert for anything others already have.' },
     ],

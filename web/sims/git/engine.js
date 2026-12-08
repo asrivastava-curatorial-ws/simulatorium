@@ -2,7 +2,7 @@
  * Commits are snapshots of all files with links to their parents; branches and tags are names for commits; HEAD says where you are.
  * The working folder, the staging area (index) and the repository are kept apart exactly as Git keeps them.
  * Merges are three-way, line by line, from the common ancestor. A remote called origin can be cloned, fetched, pulled and pushed. */
-import { words, options, hash7 } from 'simulatorium/shell.js';
+import { words, options, hash7, sed } from 'simulatorium/shell.js';
 
 export class GitError extends Error {}
 const fail = (m) => { throw new GitError(m); };
@@ -95,8 +95,9 @@ export class Session {
       case 'touch': { if (!w[1]) fail('touch: which file?'); for (const f of w.slice(1)) if (!(f in r.work)) r.work[f] = ''; break; }
       case 'rm': { for (const f of w.slice(1)) { if (!(f in r.work)) fail(`rm: cannot remove '${f}': No such file or directory`); delete r.work[f]; } break; }
       case 'mv': { if (!(w[1] in r.work) || !w[2]) fail(`mv: cannot stat '${w[1]}': No such file or directory`); r.work[w[2]] = r.work[w[1]]; delete r.work[w[1]]; break; }
+      case 'sed': { const inPlace = w.includes('-i'), a = w.slice(1).filter((x) => x !== '-i' && x !== '-e'); if (a.length < 2) fail("usage: sed -i 's/old/new/' FILE"); if (!(a[1] in r.work)) fail(`sed: can't read ${a[1]}: No such file or directory`); const out = sed(a[0], r.work[a[1]]); if (inPlace) r.work[a[1]] = out; else say(out.replace(/\n$/, '')); break; }
       case 'pwd': say('/home/you/' + r.name); break;
-      case 'help': say('Try: git status · git add <file> · git commit -m "message" · git log --oneline · git branch · git switch -c <name> · git merge <branch> · git push · git pull\nFiles: ls · cat <file> · echo "text" > <file> · echo "more" >> <file> · rm <file>', 'dim'); break;
+      case 'help': say('Try: git status · git add <file> · git commit -m "message" · git log --oneline · git branch · git switch -c <name> · git merge <branch> · git push · git pull\nFiles: ls · cat <file> · echo "text" > <file> · echo "more" >> <file> · sed -i \'s/old/new/\' <file> · rm <file>', 'dim'); break;
       default: fail(`${w[0]}: command not found. Type help.`);
     }
   }

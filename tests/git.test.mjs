@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { scenario, Session, Repo, merge3, diffLines, lcs } from '../web/sims/git/engine.js';
-import { words, options, table, hash7 } from '../web/runtime/shell.js';
+import { words, options, table, hash7, sed } from '../web/runtime/shell.js';
 import { parseYaml } from '../web/runtime/yaml.js';
 
 const run = (s, ...cmds) => cmds.map((c) => s.run(c).map((l) => l[0]).join('\n')).pop();
@@ -11,6 +11,7 @@ test('command-line helpers and the YAML reader', () => {
   assert.deepEqual(words('git commit -m "first \\"real\\" one" a\\ b'), ['git', 'commit', '-m', 'first "real" one', 'a b']); assert.deepEqual(words("echo 'x y'>>f"), ['echo', 'x y', '>>', 'f']); assert.throws(() => words('echo "open'));
   assert.deepEqual(options(['-am', 'msg', '--amend', 'x'], { flags: ['a', 'amend'], values: ['m'] }), { _: ['x'], a: true, m: 'msg', amend: true });
   assert.deepEqual(options(['-p', '80:80', '--name=web', 'nginx', '-g', 'x'], { values: ['p', 'name'], many: ['p'] }, { stopAtPositional: true }), { _: ['nginx', '-g', 'x'], p: ['80:80'], name: 'web' }); assert.throws(() => options(['--bogus'], {}));
+  assert.equal(sed('s/a/b/', 'aa\naxa\n'), 'ba\nbxa\n'); assert.equal(sed('s/a/b/g', 'aa\n'), 'bb\n'); assert.equal(sed('s|/usr|[&]|', 'x /usr y'), 'x [/usr] y'); assert.equal(sed('s/\\(.\\)b/\\1/', 'ab') , 'ab'); assert.equal(sed('s/(a)(b)/\\2\\1/', 'ab'), 'ba'); assert.throws(() => sed('x', 'a')); assert.throws(() => sed('s/a/b', 'a'));
   assert.equal(table([['A', 'B'], ['long', 'x']])[0], 'A      B'); assert.equal(hash7('a').length, 7); assert.notEqual(hash7('ab'), hash7('ba'));
   const y = parseYaml('a: 1\nb:\n  - x\n  - k: v\n    n: [1, 2]\nc: { d: "e f" }\n---\nz: true # note\n'); assert.deepEqual(y, [{ a: 1, b: ['x', { k: 'v', n: [1, 2] }], c: { d: 'e f' } }, { z: true }]); assert.throws(() => parseYaml('a: 1\n   bad'));
 });

@@ -53,3 +53,12 @@ export function hash7(str, len = 7) {
 }
 /** "3 minutes ago" from a number of seconds */
 export function ago(sec) { sec = Math.max(0, Math.round(sec)); if (sec < 60) return `${sec} second${sec === 1 ? '' : 's'} ago`; const m = Math.round(sec / 60); if (m < 60) return `${m} minute${m === 1 ? '' : 's'} ago`; const h = Math.round(m / 60); if (h < 48) return `${h} hour${h === 1 ? '' : 's'} ago`; const d = Math.round(h / 24); return `${d} day${d === 1 ? '' : 's'} ago`; }
+/** the editing command of sed, s/old/new/ (with g for every occurrence on a line), applied to a text. & in the new text stands for what was found. */
+export function sed(expr, text) {
+  const m = /^s(.)([\s\S]*)$/.exec(expr); if (!m) throw new Error(`sed: -e expression #1, char 1: unknown command: \`${expr[0] ?? ''}'`);
+  const d = m[1], parts = []; let cur = ''; for (let i = 0; i < m[2].length; i++) { const c = m[2][i]; if (c === '\\' && m[2][i + 1] === d) { cur += d; i++; } else if (c === d) { parts.push(cur); cur = ''; } else cur += c; } parts.push(cur);
+  if (parts.length < 3) throw new Error("sed: -e expression #1: unterminated `s' command"); const [pat, rep, flags] = parts, all = flags.includes('g'); let re;
+  try { re = new RegExp(pat, all ? 'g' : ''); } catch { re = new RegExp(pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), all ? 'g' : ''); }
+  const to = rep.replace(/\$/g, '$$$$').replace(/\\([1-9])/g, '$$$1').replace(/(^|[^\\])&/g, '$1$$&').replace(/\\&/g, '&');
+  return text.split('\n').map((line) => line.replace(re, to)).join('\n');
+}

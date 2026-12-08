@@ -1,6 +1,6 @@
 /* Docker simulator — the command line: docker, docker compose, and a few commands of the host itself.
  * Output is modelled on Docker Engine 27 with BuildKit and Compose v2. */
-import { words, options, table } from 'simulatorium/shell.js';
+import { words, options, table, sed } from 'simulatorium/shell.js';
 import { parseYaml } from 'simulatorium/yaml.js';
 import { Docker, DockerError, fail, size, human, refParts, fullName, join, norm, bytes, splitCommands } from './engine.js';
 import { PIP, id12, id64 } from './data.js';
@@ -13,7 +13,7 @@ const HELP = `Things to try on this computer (the Docker host):
   docker exec -it web sh                      docker stop web              docker rm web
   docker build -t guestbook:1.0 .             docker history guestbook:1.0 docker system df
   docker network create museum                docker volume ls             docker compose up -d
-Files of the project folder: ls · cat Dockerfile · the editor on the right. Also: curl, clear, help.`;
+Files of the project folder: ls · cat Dockerfile · sed -i 's/old/new/' FILE · echo text > FILE · the editor on the right. Also: curl, clear, help.`;
 const need = (cmd, usage, n = 1) => fail(`"docker ${cmd}" requires ${n === 1 ? 'at least 1 argument' : `at least ${n} arguments`}.\nSee 'docker ${cmd} --help'.\n\nUsage:  docker ${cmd} ${usage}`);
 const STATUS = { 200: 'OK', 403: 'Forbidden', 404: 'Not Found', 500: 'INTERNAL SERVER ERROR' };
 
@@ -57,6 +57,7 @@ Object.assign(Docker.prototype, {
       case 'pwd': return say(this.root);
       case 'touch': for (const f of a) if (!(key(f) in H)) H[key(f)] = ''; return;
       case 'rm': for (const f of a.filter((x) => !x.startsWith('-'))) { if (!(key(f) in H)) fail(`rm: cannot remove '${f}': No such file or directory`); delete H[key(f)]; } return;
+      case 'sed': { const inPlace = a.includes('-i'), r = a.filter((x) => x !== '-i' && x !== '-e'); if (r.length < 2) fail("usage: sed -i 's/old/new/' FILE"); if (!(key(r[1]) in H)) fail(`sed: can't read ${r[1]}: No such file or directory`); const out = sed(r[0], H[key(r[1])]); if (inPlace) H[key(r[1])] = out; else say(out.replace(/\n$/, '')); return; }
       case 'help': return say(HELP, 'dim');
       case 'exit': return say('(You are on the host: there is nothing to leave. Type help.)', 'dim');
       default: fail(`${cmd}: command not found. Type help.`);
