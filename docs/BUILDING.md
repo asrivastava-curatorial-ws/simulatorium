@@ -19,6 +19,8 @@ npm test                               # the models, the runtime and the tools: 
 cd src-tauri && cargo test             # the desktop shell: command line, file names, the built-in web server
 ```
 
+Run the shell's tests on Linux or macOS (or in WSL). On Windows the test program lacks the Common Controls manifest that Tauri needs and stops with `STATUS_ENTRYPOINT_NOT_FOUND`; the app itself is not affected.
+
 The models are tested against published values: steam tables, flame temperatures, the handbook performance of the aeroplane, Kepler's laws, and so on. `docs/SCIENCE.md` lists what is checked for each simulation.
 
 ### Generated files

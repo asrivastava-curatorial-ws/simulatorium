@@ -52,7 +52,10 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm ci
+      # Linux only: on Windows the test program lacks the Common Controls manifest that Tauri
+      # needs, and stops at once with STATUS_ENTRYPOINT_NOT_FOUND. The tests do not depend on the platform.
       - name: Tests of the shell
+        if: runner.os == 'Linux'
         run: cargo test --manifest-path src-tauri/Cargo.toml
       # The second build clears some of the first build's output folders, so the packages are set aside after each.
       - name: Simulatorium
@@ -97,7 +100,8 @@ jobs:
   publish:
     name: Draft release
     needs: [desktop, web]
-    if: startsWith(github.ref, 'refs/tags/v')
+    # a draft with what was built, even if one platform failed (the run still shows the failure)
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.web.result == 'success' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v8
